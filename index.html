@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#12082a">
+  <title>BTS Pac-Borahae</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- TITLE -->
+    <section id="titleScreen" class="screen active">
+      <div class="title-inner">
+        <div class="logo-heart">&#9829;</div>
+        <h1 class="game-logo">BTS<span>Pac-Borahae</span></h1>
+        <p class="tagline">Atrapa las notas, brilla con ARMY y huye de los Glitches de Silencio.</p>
+        <p class="controls-hint">Flechas / WASD o desliza en pantalla &middot; Pausa: P</p>
+        <div class="title-actions">
+          <button id="btnPlay" class="btn btn-primary">&#9654; JUGAR</button>
+          <button class="btn btn-ghost sound-btn">SONIDO ON</button>
+        </div>
+        <div class="highscore">R&Eacute;CORD <span id="titleHigh">000000</span></div>
+        <div id="titleChibis" class="title-chibis" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- CHARACTER SELECT -->
+    <section id="selectScreen" class="screen">
+      <div class="select-inner">
+        <header class="select-head">
+          <button id="btnBackTitle" class="btn btn-ghost btn-mini">&#8592;</button>
+          <h2>Elige tu integrante</h2>
+          <button class="btn btn-ghost btn-mini sound-btn">SONIDO ON</button>
+        </header>
+        <div id="charGrid" class="char-grid"></div>
+        <div class="select-footer">
+          <div id="charInfo" class="char-info"></div>
+          <button id="btnStart" class="btn btn-primary">JUGAR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="gameScreen" class="screen">
+      <div class="game-shell">
+        <header class="hud">
+          <div class="hud-block">
+            <span class="hud-label">PUNTOS</span>
+            <strong id="hudScore">000000</strong>
+          </div>
+          <div class="hud-block level">
+            <span class="hud-label">NIVEL</span>
+            <strong id="hudLevel">1 &middot; Magic Shop</strong>
+          </div>
+          <div class="hud-block">
+            <span class="hud-label">VIDAS</span>
+            <div id="hudLives" class="lives"></div>
+          </div>
+          <div class="hud-block char">
+            <canvas id="hudChar" width="32" height="32"></canvas>
+            <div>
+              <span class="hud-label">PERSONAJE</span>
+              <strong id="hudCharName">RM</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="stage">
+          <canvas id="game" width="560" height="620"></canvas>
+          <div id="powerBadge" class="power-badge hidden">
+            <span>CONCIERTO</span>
+            <div class="bar"><b id="powerFill"></b></div>
+          </div>
+          <div id="overlay" class="overlay hidden">
+            <div id="overlayCard" class="overlay-card"></div>
+          </div>
+        </div>
+
+        <div class="game-controls">
+          <div class="dpad" aria-label="Controles direccionales">
+            <button class="dpad-btn up" data-dir="up" aria-label="Arriba">&#9650;</button>
+            <button class="dpad-btn left" data-dir="left" aria-label="Izquierda">&#9664;</button>
+            <button class="dpad-btn center" disabled aria-hidden="true">&#9829;</button>
+            <button class="dpad-btn right" data-dir="right" aria-label="Derecha">&#9654;</button>
+            <button class="dpad-btn down" data-dir="down" aria-label="Abajo">&#9660;</button>
+          </div>
+          <div class="sys-buttons">
+            <button id="btnPause" class="btn btn-ghost">&#10074;&#10074; PAUSA</button>
+            <button id="btnMute" class="btn btn-ghost sound-btn">SONIDO ON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
